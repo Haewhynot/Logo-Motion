@@ -1,0 +1,12 @@
+{
+  "name": "logo-motion",
+  "description": "Animate a logo from a flat image: motion built from reference videos, physics-driven synthesized sound, and a frame-accurate HTML-to-MP4 exporter. Two skills: logo-reveal and html-to-video.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Haewhynot"
+  },
+  "homepage": "https://github.com/Haewhynot/Logo-Motion",
+  "repository": "https://github.com/Haewhynot/Logo-Motion",
+  "license": "MIT",
+  "keywords": ["logo", "animation", "motion-graphics", "svg", "web-audio", "mp4", "video", "sound-design", "claude-skill"]
+}
