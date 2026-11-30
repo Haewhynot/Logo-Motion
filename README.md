@@ -1,6 +1,6 @@
 <div align="center">
 
-# logo-motion
+# MAKE-A-MOTION-COPY
 
 **Animate your logo, with sound, from a flat image. No animation experience needed.**
 
