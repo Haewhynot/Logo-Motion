@@ -1,0 +1,23 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Structure, frontmatter and script syntax
+        run: python tools/validate_repo.py
+      - name: Smoke test the exporter (headless Chromium + ffmpeg)
+        run: |
+          pip install -r skills/html-to-video/scripts/requirements.txt
+          python -m playwright install --with-deps chromium
+          python skills/html-to-video/scripts/export_mp4.py examples/minimal-contract/index.html \
+            -o /tmp/smoke.mp4 --fps 24 --size 540x540 --stage 540
+          python skills/html-to-video/scripts/verify_mp4.py /tmp/smoke.mp4 --expect-audio --expect-size 540x540
