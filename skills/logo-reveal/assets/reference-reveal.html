@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logo mẫu — logo reveal</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#F5F3EE;--dot:#26364F;--mut:#7d7264;--bd:#d9d3c8;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171310;--dot:#F3EFE6;--mut:#a39a8d;--bd:#3a332c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171310;--dot:#F3EFE6;--mut:#a39a8d;--bd:#3a332c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--dot);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font:500 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+svg{width:min(86vmin,640px);height:auto;aspect-ratio:1;display:block}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:0 12px}
+#hint{margin:0;color:var(--mut);font-size:13px}
+button{font:inherit;color:var(--mut);background:none;border:1px solid var(--bd);padding:11px 18px;cursor:pointer;border-radius:8px}
+button:hover{color:var(--dot);border-color:var(--mut)}
+button:focus-visible{outline:2px solid var(--dot);outline-offset:2px}
+#wm,#tg{fill:none;stroke-linecap:round;stroke-linejoin:round}#wm{stroke:var(--dot)}#tg{stroke:var(--mut)}
+</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 1254 1254" role="img" aria-label="Logo mẫu: hai khối bo góc và hai ngôi sao, kèm chữ FLUX và dòng Fear never">
+<defs>
+<filter id="goo" filterUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="13"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -10.5"/></filter>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254"><circle id="fc" cx="627" cy="627" r="0" fill="#fff"/></mask>
+<mask id="m2" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254"><rect width="1254" height="1254" fill="#fff"/><circle id="fc2" cx="627" cy="627" r="0" fill="#000"/></mask>
+<path id="pl" d="M283 453Q283 408 328 408H570Q615 408 615 453V780Q615 825 570 825H328Q283 825 283 780Z"/>
+<path id="pr" d="M640 577Q640 532 685 532H927Q972 532 972 577V780Q972 825 927 825H685Q640 825 640 780Z"/>
+<path id="s1"/><path id="s2"/>
+<clipPath id="sh"><use href="#pl"/><use href="#pr"/></clipPath><clipPath id="sq"><rect x="157" y="157" width="940" height="940" rx="210"/></clipPath>
+</defs>
+<g id="gd" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--dot)" opacity="0">
+<circle cx="627" cy="627" r="255" pathLength="1"/><circle cx="627" cy="627" r="150" pathLength="1"/>
+<path d="M297 627H957" pathLength="1"/><path d="M627 297V957" pathLength="1"/>
+</g>
+<g id="ic"><rect x="157" y="157" width="940" height="940" rx="210" fill="#26364F" mask="url(#m)"/>
+<g id="gc"><g id="ga"><g id="gg" filter="url(#goo)"></g></g><g id="gb" mask="url(#m)"><use href="#gg"/></g></g>
+<g id="cr" fill="#F3EFE6" opacity="0"><use href="#pl"/><use href="#pr"/></g><g id="sg" clip-path="url(#sq)" fill="#F3EFE6"><use id="u0" href="#s1" style="display:none"/><use id="u1" href="#s2" style="display:none"/></g></g>
+<g id="wm"></g><g id="tg"></g>
+</svg>
+<div class="bar"><button id="re">Phát lại</button><button id="pa">Tạm dừng</button><button id="lp" aria-pressed="true">Tự lặp: bật</button><button id="sd" aria-pressed="true">Âm thanh: bật</button></div>
+<p id="hint">Chạm vào màn hình để bật âm thanh</p>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const CX=627,CY=627,END=9300,HOLD=2600,OT=END+HOLD,CR=[243,239,230],DT=1/240,N=Math.ceil(END/1000/DT)+1;
+const cl=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),lp=(a,b,k)=>a+(b-a)*k;
+const E={o:k=>1-(1-k)**3,io:k=>k<.5?4*k**3:1-(-2*k+2)**3/2,b:k=>1+2.70158*(k-1)**3+1.70158*(k-1)**2};
+const star=(x,y,r)=>{const a=r*.14,b=r*.42;return`M${x} ${y-r}C${x+a} ${y-b} ${x+b} ${y-a} ${x+r} ${y}C${x+b} ${y+a} ${x+a} ${y+b} ${x} ${y+r}C${x-a} ${y+b} ${x-b} ${y+a} ${x-r} ${y}C${x-b} ${y-a} ${x-a} ${y-b} ${x} ${y-r}Z`};
+const ST=[[814,371,90],[943,461,48]];
+ST.forEach((q,k)=>$('#s'+(k+1)).setAttribute('d',star(...q)));
+
+/* 12 dots: 9 on an outer ring, 3 inside. Final spots cover the two pages and two stars. */
+const ring=[...Array(12)].map((_,i)=>i<9?{a:-90+i*40,r1:255,r2:150}:{a:90+(i-9)*120,r1:90,r2:70});
+const pos2=i=>{const q=ring[i],a=(q.a+120)*Math.PI/180;return[CX+q.r2*Math.cos(a),CY+q.r2*Math.sin(a)]};
+const L=[[390,515],[355,625],[428,662],[402,742],[522,595],[535,765]],Rr=[[728,608],[785,665],[712,758],[878,618],[912,698],[842,768]];
+const idx=[...Array(12).keys()],P=idx.map(pos2);
+idx.sort((a,b)=>P[a][0]-P[b][0]);
+const left=idx.slice(0,6).sort((a,b)=>P[a][1]-P[b][1]),right=idx.slice(6).sort((a,b)=>P[a][1]-P[b][1]);
+const T=[],R=[],A=[],Ls=[...L].sort((a,b)=>a[1]-b[1]),Rs=[...Rr].sort((a,b)=>a[1]-b[1]);
+left.forEach((d,k)=>{T[d]=Ls[k];R[d]=185;A[d]=40});
+right.forEach((d,k)=>{T[d]=Rs[k];R[d]=175;A[d]=40});
+
+/* Where each dot is "supposed" to be (smooth target). The dot itself chases it with a springy lag. */
+const leader=(i,t)=>{const q=ring[i],p1=E.o(cl(t,600+i*30,1400+i*30)),p2=E.io(cl(t,1700,2600)),p3=E.io(cl(t,2700+i*20,3500+i*20));
+  const a=(q.a+120*p2)*Math.PI/180,rad=lp(q.r1,q.r2,p2)*p1;
+  return[lp(CX+rad*Math.cos(a),T[i][0],p3),lp(CY+rad*Math.sin(a),T[i][1],p3)]};
+const rad0=(i,t)=>i?(t<600?0:40):40*E.b(cl(t,0,600));
+
+/* Physics, precomputed at 240 Hz: position spring (overshoots on stop), squash/stretch spring
+   (stretches along the direction of travel, then squashes and rebounds when braking), and a trailing droplet. */
+const D=new Float32Array(N*12*6);
+(()=>{const S=ring.map(()=>({x:CX,y:CY,vx:0,vy:0,e:0,w:0,th:0,fx:CX,fy:CY,gx:0,gy:0}));
+  const k1=15,z1=.5,k2=22,z2=.35,k3=13,z3=.8;
+  for(let n=0;n<N;n++){const t=n*DT*1000;
+    for(let i=0;i<12;i++){const s=S[i],[lx,ly]=leader(i,t);
+      s.vx+=(k1*k1*(lx-s.x)-2*z1*k1*s.vx)*DT;s.vy+=(k1*k1*(ly-s.y)-2*z1*k1*s.vy)*DT;s.x+=s.vx*DT;s.y+=s.vy*DT;
+      const sp=Math.hypot(s.vx,s.vy);if(sp>40)s.th=Math.atan2(s.vy,s.vx);
+      s.w+=(k2*k2*(Math.min(.7,sp*.0006)-s.e)-2*z2*k2*s.w)*DT;s.e+=s.w*DT;
+      s.gx+=(k3*k3*(s.x-s.fx)-2*z3*k3*s.gx)*DT;s.gy+=(k3*k3*(s.y-s.fy)-2*z3*k3*s.gy)*DT;s.fx+=s.gx*DT;s.fy+=s.gy*DT;
+      D.set([s.x,s.y,s.e,s.th,s.fx,s.fy],(n*12+i)*6)}}})();
+
+const mk=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const dots=ring.map(()=>mk($('#gg'),'ellipse',{rx:0,ry:0})),fol=ring.map(()=>mk($('#gg'),'circle',{r:0}));
+const gd=$('#gd'),guides=[...gd.children];guides.forEach(e=>e.setAttribute('stroke-dasharray','1'));
+
+/* Ending. One small physics drives everything that drops: free fall, a bounce that loses energy, squash on impact, stretch in flight.
+   The stars fall into the icon and twinkle, the icon glides up, then the demo brand and the tagline spill out of a pile and bounce onto their baseline. */
+const LIFT=7100,DY=-143,SC=.92,GR=4600;
+const spr=(u,w=13,z=.55)=>{if(u<=0)return[0,0];const d=w*Math.sqrt(1-z*z),e=Math.exp(-z*w*u);return[1-e*(Math.cos(d*u)+z*w/d*Math.sin(d*u)),w*w/d*e*Math.sin(d*u)]};
+function drop(t,H,u=0,re=.45){   /* t s since release, H start height, u upward toss, re energy kept per bounce -> [height, speed down, squash] */
+  if(t<=0)return[H,0,0];
+  const Ha=H+u*u/(2*GR),ta=u/GR,T=Math.sqrt(2*Ha/GR);
+  if(t<ta)return[H+u*t-GR*t*t/2,GR*t-u,0];
+  const s=t-ta;
+  if(s<T)return[Ha-GR*s*s/2,GR*s,0];
+  let ti=ta+T,v=GR*T,h=0,w=0,q=0;
+  for(let n=0;n<8;n++){
+    const dt=t-ti,vu=v*re,fl=2*vu/GR;
+    q+=Math.min(.3,.24*v/2000)*Math.exp(-24*dt)*Math.cos(36*dt);
+    if(dt<fl){h=vu*dt-GR*dt*dt/2;w=GR*dt-vu;break}
+    ti+=fl;v=vu}
+  return[h,w,q]}
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const squ=(q,w)=>Math.max(-.2,Math.min(.3,q-.07*Math.min(1,Math.abs(w)/2000)));
+
+/* Stars: drop in from the icon's top edge, bounce, twinkle (swell, tilt, small companions pop), then rest. */
+const SD=[[5000,330],[5160,300]],SK=[5950,6100],MN=[];
+[[[936,282,24,0],[692,438,17,150]],[[1006,404,16,0],[984,522,13,130]]].forEach((a,k)=>a.forEach(m=>MN.push({e:mk($('#sg'),'path',{d:star(0,0,100),style:'display:none'}),k,x:m[0],y:m[1],r:m[2],d:m[3]})));
+function stars(t){
+  const oz=loop?1-E.io(cl(t,OT-900,OT-300)):1;
+  ST.forEach((q,k)=>{
+    const[rel,H]=SD[k],tt=(t-rel)/1000,[h,w,sq]=drop(tt,H,0,.45),T=Math.sqrt(2*H/GR),sk=(t-SK[k])/1000,
+      tw=(sk>0?Math.exp(-3.2*sk):0)*Math.sin(11.3*sk),s=squ(sq,w),u=$('#u'+k);
+    u.style.display=t<rel||oz<.001?'none':'';
+    u.setAttribute('transform',`translate(0 ${-h}) translate(${q[0]} ${q[1]}) scale(${oz}) rotate(${-90*(1-cl(tt,0,T))+14*tw}) scale(${1+.35*tw}) translate(0 ${q[2]}) scale(${1+s} ${1-s}) translate(0 ${-q[2]}) translate(${-q[0]} ${-q[1]})`)});
+  MN.forEach(m=>{const u=(t-SK[m.k]-m.d)/700,on=u>0&&u<1&&oz>.001;
+    m.e.style.display=on?'':'none';
+    if(on)m.e.setAttribute('transform',`translate(${m.x} ${m.y}) rotate(${90*u}) scale(${m.r/100*Math.sin(Math.PI*u)*oz})`)})}
+
+/* Wordmark + tagline: round-capped monoline letters. They pop out of a pile, tumble, drop onto the baseline and bounce; outer letters first, centre last. */
+const GL={L:[46,'M0 0V100H46'],U:[60,'M0 0V70A30 30 0 0 0 60 70V0'],X:[70,'M0 0L70 100M70 0L0 100'],A:[76,'M0 100L38 0L76 100M11 71H65'],H:[60,'M0 0V100M60 0V100M0 52H60'],F:[52,'M0 0V100M0 0H52M0 46H40'],
+  e:[68,'M0 66H68A34 34 0 1 0 58 90'],a:[68,'M68 32V100M68 66A34 34 0 1 0 0 66A34 34 0 1 0 68 66'],o:[68,'M68 66A34 34 0 1 0 0 66A34 34 0 1 0 68 66'],
+  r:[32,'M0 32V100M0 64C0 44 12 32 32 32'],n:[58,'M0 32V100M0 66A29 34 0 0 1 58 66V100'],v:[64,'M0 32L32 100L64 32']};
+const GLY=[];
+function word(txt,top,k,sw,gap,sg,grp,py,u0,re,s0,ds){
+  let w=-gap,x,i=0,n=0;for(const c of txt){if(c!==' ')n++;w+=c===' '?sg:GL[c][0]+gap}
+  x=CX-w*k/2;
+  for(const c of txt){if(c===' '){x+=sg*k;continue}
+    const gw=GL[c][0],g=mk(grp,'g',{style:'display:none'}),xc=x+gw*k/2;
+    mk(g,'path',{d:GL[c][1],'stroke-width':sw});
+    GLY.push({g,gw,x,top,k,re,H:top+50*k-py,u:u0*(.7+.6*rnd(i+7)),r0:(rnd(i)-.5)*150,ox:-(xc-CX)*.92,s:s0+Math.min(i,n-1-i)*ds+(i*2>=n?ds*.35:0),o:GLY.length});
+    x+=(gw+gap)*k;i++}}
+word('FLUX',991,1.05,25,57,0,$('#wm'),975,540,.5,LIFT+380,110);
+word('Fear never',1159.4,.4,19,43,52,$('#tg'),1134,300,.33,LIFT+800,70);
+function letters(t){GLY.forEach(G=>{
+  const lt=(t-G.s)/1000,os=OT-1150+(GLY.length-1-G.o)*25,out=loop?E.io(cl(t,os,os+420)):0;
+  G.g.style.display=lt<0||out>=1?'none':'';
+  if(lt<0||out>=1)return;
+  const[h,w,q]=drop(lt,G.H,G.u,G.re),s=squ(q,w),ys=spr(lt,9,.8)[0],yr=spr(lt,11,.45)[0],pp=E.b(cl(lt,0,.22))*(1-out);
+  G.g.setAttribute('transform',`translate(${G.x+G.ox*(1-ys)} ${G.top-h}) scale(${G.k}) translate(${G.gw/2} 50) scale(${pp}) rotate(${G.r0*(1-yr)}) translate(0 50) scale(${1+s} ${1-s}) translate(${-G.gw/2} -100)`)})}
+
+/* ---------- SOUND ----------
+   Synthesised with Web Audio, no samples. One palette, one key (D major pentatonic), one small room:
+   ink -> soft drops, guide lines -> pencil, book -> paper + soft thud, stars -> glass bars, letters -> wooden bars.
+   Impact times, stereo pan, and loudness come directly from the visual coordinates and drop() physics. */
+const PN=i=>146.83*2**((12*Math.floor(i/5)+[0,2,4,7,9][i%5])/12);
+const hits=(H,u,re)=>{const Ha=H+u*u/(2*GR),T=Math.sqrt(2*Ha/GR),o=[];let t=u/GR+T,v=GR*T;for(let n=0;n<6&&v>60;n++){o.push([t,v]);v*=re;t+=2*v/GR}return o};
+const gp=G=>[G.k>.8?PN([0,3,5,7,10][G.o]):PN(G.o),Math.max(-.8,Math.min(.8,(G.x+G.gw*G.k/2-CX)/420))];
+function score(c,part){
+  const sr=c.sampleRate,out=c.createGain(),rv=c.createConvolver(),wet=c.createGain(),air=c.createBiquadFilter(),cm=c.createDynamicsCompressor(),nb=c.createBuffer(1,sr*3,sr),ir=c.createBuffer(2,sr*2.1|0,sr);
+  let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647*2-1;   /* seeded: every render is identical */
+  {const d=nb.getChannelData(0);let a=0,b=0,e=0,f=0,g=0,h=0,k=0;   /* pink noise: softer than white, no hiss */
+    for(let i=0;i<d.length;i++){const w=rn();a=.99886*a+w*.0555179;b=.99332*b+w*.0750759;e=.969*e+w*.153852;f=.8665*f+w*.3104856;g=.55*g+w*.5329522;h=-.7616*h-w*.016898;d[i]=(a+b+e+f+g+h+k+w*.5362)*.11;k=w*.115926}}
+  for(let k=0;k<2;k++){const d=ir.getChannelData(k);let l=0;for(let i=0;i<d.length;i++){const q=i/d.length;l+=(rn()-l)*(.8*(1-q)+.1);d[i]=l*Math.exp(-9.5*q)*Math.min(1,i/(sr*.02))}}
+  rv.buffer=ir;wet.gain.value=.5;air.type='lowpass';air.frequency.value=11000;air.Q.value=.4;
+  out.connect(air);rv.connect(wet);wet.connect(air);air.connect(cm);
+  cm.threshold.value=-20;cm.knee.value=18;cm.ratio.value=2.6;cm.attack.value=.006;cm.release.value=.22;cm.connect(c.destination);
+  const bus=(pan,send)=>{const p=c.createStereoPanner(),s=c.createGain();p.pan.value=pan;s.gain.value=send;p.connect(out);p.connect(s);s.connect(rv);return p};
+  /* bell envelope: zero slope at both ends, peak at fraction a of the sound -> whooshes follow the speed of the motion, no corners */
+  const env=(n,a)=>Float32Array.from({length:n},(_,i)=>{const k=i/(n-1);return k<a?Math.sin(1.5708*k/a)**2:Math.cos(1.5708*(k-a)/(1-a))**2});
+  const osc=(d,t,f,a,tau,o={})=>{const x=c.createOscillator(),e=c.createGain(),at=o.att||.002;x.type=o.type||'sine';x.frequency.setValueAtTime(o.f0||f,t);
+    if(o.f0)x.frequency.exponentialRampToValueAtTime(f,t+(o.gl||.04));e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(a,t+at);e.gain.setTargetAtTime(0,t+at,tau);
+    x.connect(e);e.connect(d);x.start(t);x.stop(t+at+tau*7)};
+  const nz=(t,dur,o)=>{const s=c.createBufferSource(),f=c.createBiquadFilter(),h=c.createBiquadFilter(),e=c.createGain(),d=bus(0,o.send??.25);
+    s.buffer=nb;s.loop=true;f.type=o.type||'bandpass';f.Q.value=o.q||1;f.frequency.setValueAtTime(o.f0,t);f.frequency.exponentialRampToValueAtTime(o.f1||o.f0,t+dur);
+    h.type='lowpass';h.frequency.value=o.lp||7500;e.gain.value=0;e.gain.setValueCurveAtTime(env(64,o.att??.35).map(v=>v*o.g),t,dur);
+    d.pan.setValueAtTime(o.p0||0,t);if(o.p1!=null)d.pan.linearRampToValueAtTime(o.p1,t+dur);
+    s.connect(f);f.connect(h);h.connect(e);e.connect(d);s.start(t,t*7.3%1.5);s.stop(t+dur+.03)};
+  /* wooden bar (k=0) or glass bar (k=1): inharmonic partials, brighter when struck harder, soft mallet tick */
+  const bar=(t,f,vel,pan,k,sh=1)=>{const d=bus(pan,k?.5:.28),T=(k?2.2:.9)*(220/f)**(k?.25:.55)*(.7+.3*vel)*sh;
+    (k?[1,2.756,5.404]:[1,3.99,9.2]).forEach((r,i)=>f*r<12000&&osc(d,t,f*r,.5*vel*[1,.4,.12][i]*(i?vel:1),T*[1,k?.4:.28,k?.2:.1][i]));
+    if(k)osc(d,t,f*1.004,.25*vel,T*.9);nz(t,.02,{f0:k?5200:2400,q:1,g:.14*vel,att:.15,p0:pan,send:.15,lp:9000})};
+  const drip=(t,f,v,pan)=>{const d=bus(pan,.35);osc(d,t,f,.35*v,.055,{f0:f*.8,gl:.035,att:.004});osc(d,t,f*2,.06*v,.03,{f0:f*1.6,gl:.035,att:.004})};
+  /* every low note is D (73.42 / 146.83 Hz) so the thuds sit inside the chord instead of beating against it */
+  const thump=(t,v)=>{const d=bus(0,.15);osc(d,t,73.42,.95*v,.12,{f0:160,gl:.07});osc(d,t,146.83,.26*v,.07,{f0:320,gl:.07,type:'triangle'});osc(d,t,73.42,.3*v,.45,{att:.012});nz(t,.14,{type:'lowpass',f0:500,q:.7,g:.45*v,att:.15,send:.2})};
+  const pad=(t,ns,g,att,tau)=>ns.forEach((n,j)=>{const d=bus((j-ns.length/2+.5)*.2,.45);[1.0016,1/1.0016].forEach(m=>osc(d,t,PN(n)*m,g/(1+j*.2),tau,{att}))});
+  if(part=='outro'){   /* everything is drawn back in: each letter vanishes at half size (+0.21 s into its shrink), the last drop lands as the square closes */
+    nz(0,1,{f0:3200,f1:350,q:1.3,g:.45,att:.55,p0:-.8,p1:0});osc(bus(0,.2),.3,73.42,.35,.2,{f0:146.83,gl:.7});
+    GLY.forEach(G=>{const[f,p]=gp(G);bar((GLY.length-1-G.o)*.025+.21,f,.25,p,0,.25)});drip(1.04,PN(5),.5,0);return}
+  const T0=.348,HI=LIFT/1e3;   /* T0 = peak of the seed's overshoot (E.b slope is zero at k=.58 of 0.6 s) */
+  /* 0 - 0.6  seed: swell peaks exactly when the dot does */
+  osc(bus(0,.35),0,PN(5),.3,.2,{f0:PN(5)*.84,gl:T0,att:T0});bar(T0,PN(10),.3,0,0,.4);
+  /* 0.6  burst: plop, one droplet per dot at the moment it leaves (600 + 30 ms * i), outward whoosh */
+  osc(bus(0,.3),.6,146.83,.55,.08,{f0:80,gl:.05});
+  [-1,1].forEach(s=>nz(.6,.75,{f0:1100,f1:2800,q:.7,g:.3,att:.15,p0:.15*s,p1:.85*s}));
+  ring.forEach((q,i)=>drip(.6+.03*i,PN([8,10,11,12,13,12,11,10,9,7,8,10][i]),.45+.4*rnd(i),(i<9?.8:.3)*Math.cos(q.a*Math.PI/180)));
+  /* 0.8 - 1.5  guide lines drawn (same window as the dash animation) */
+  [[2600,3500,-.6,.6],[2000,2700,.5,-.5]].forEach(([a,b,p,q])=>nz(.8,.7,{f0:a,f1:b,q:2.2,g:.4,att:.5,p0:p,p1:q,send:.15,lp:9000}));
+  /* 1.7 - 2.6 swirl, 2.7 - 3.72 gather (peaks at the mid-point of each ease), 3.0 - 3.7 background opens */
+  nz(1.7,.9,{f0:500,f1:1700,q:1.2,g:.42,att:.5,p0:-.8,p1:.8});
+  [-1,1].forEach(s=>nz(2.7,1.02,{f0:700,f1:2600,q:.9,g:.34,att:.5,p0:.8*s,p1:.1*s}));
+  nz(3,.7,{type:'lowpass',f0:300,f1:1300,q:.7,g:.5,att:.5});
+  /* 1.7 - 4.65  riser: a D chord that opens up (filter sweep) and swells until the book lands */
+  {const d=bus(0,.35),e=c.createGain(),lf=c.createBiquadFilter();
+    e.gain.value=0;e.gain.setValueCurveAtTime(Float32Array.from({length:64},(_,i)=>.3*(i/63)**2.6),1.7,2.95);e.gain.linearRampToValueAtTime(0,4.7);
+    lf.type='lowpass';lf.Q.value=.6;lf.frequency.setValueAtTime(400,1.7);lf.frequency.exponentialRampToValueAtTime(4200,4.65);lf.connect(e);e.connect(d);
+    [0,3,5,7].forEach((n,j)=>[1.002,1/1.002].forEach(m=>{const x=c.createOscillator(),y=c.createGain();x.type=j%2?'triangle':'sine';x.frequency.value=PN(n)*m;y.gain.value=.5/(1+j*.3);x.connect(y);y.connect(lf);x.start(1.7);x.stop(4.75)}))}
+  /* 3.8 - 4.65  blobs swell into pages, front-loaded like the E.o growth, gone the instant the book lands */
+  nz(3.8,.85,{f0:350,f1:1100,q:.8,g:.8,att:.2,send:.3});
+  /* 4.65  landing (the icon's squash starts) and 4.846 rebound (zero crossing of the squash spring, pi/16 s later) */
+  thump(4.65,.76);nz(4.65,.09,{type:'lowpass',f0:2200,q:.5,g:.28,att:.3});
+  bar(4.65,PN(5),.82,0,0);bar(4.652,PN(8),.55,.15,0);bar(4.655,PN(15),.45,-.2,1);thump(4.846,.32);pad(4.65,[0,3,5,7,8],.1,.5,1.7);
+  /* stars: pan = real X, whoosh = exact free-fall time, one glass bar per real bounce from drop() */
+  SD.forEach(([rel,H],k)=>{const f=PN(k?16:13),px=(ST[k][0]-CX)/420,r=rel/1e3,T=Math.sqrt(2*H/GR),s0=SK[k]/1e3;
+    nz(r,T,{f0:3600,f1:1400,q:.9,g:.24,att:.75,p0:px,lp:9000});
+    hits(H,0,.45).forEach(([t,v])=>bar(r+t,f,Math.min(1,v/1800),px,1));
+    const x=c.createOscillator(),e=c.createGain(),cv=Float32Array.from({length:64},(_,i)=>{const s=i/63*1.6,tw=Math.exp(-3.2*s)*Math.sin(11.3*s);return Math.max(0,.1*Math.exp(-1.7*s)*(1+1.4*tw))*Math.min(1,s/.03)});
+    x.frequency.value=PN(k?21:18);e.gain.value=0;e.gain.setValueCurveAtTime(cv,s0,1.6);x.connect(e);e.connect(bus(px,.5));x.start(s0);x.stop(s0+1.7)});
+  /* companion stars: shimmer 60 ms after each one first becomes visible */
+  MN.forEach(m=>bar(SK[m.k]/1e3+m.d/1e3+.06,PN([[20,19],[21,18]][m.k][m.d?1:0]),.18+m.r/85,(m.x-CX)/450,1,.5));
+  /* 7.1 icon glides up: air peaks at the spring's top speed (+0.09 s), soft tick at its overshoot apex (+0.289 s) */
+  nz(HI,.5,{f0:450,f1:2000,q:1,g:.4,att:.18});osc(bus(0,.2),HI+.02,146.83,.2,.14,{f0:110,gl:.16});bar(HI+.289,PN(10),.2,0,1,.5);
+  /* letters: tiny pop when each one inflates, wooden bar on every real impact (times come from drop(), so they cannot drift) */
+  GLY.forEach(G=>{const w=G.k>.8,[f,p]=gp(G),r=G.s/1e3;
+    osc(bus(p,.2),r,f*2,.05*(w?1:.6),.04,{f0:f*1.5,gl:.05,att:.004});
+    hits(G.H,G.u,G.re).forEach(([t,v],n)=>bar(r+t,f,Math.min(1,v/1000)*(w?1:.52)*(n?.58:1),p,0,n?.35:1))});
+  /* final cadence lands when the last letter has really stopped (computed, not typed) */
+  const te=Math.max(...GLY.map(G=>{const h=hits(G.H,G.u,G.re),q=h.filter(x=>x[1]>300);return G.s/1e3+(q.length?q:h).pop()[0]}))+.04;
+  [[13,.45],[16,.75],[15,.55]].forEach(([n,p],j)=>bar(te+j*.012,PN(n),.52,p,1));bar(te,PN(5),.42,0,0);pad(te,[0,5,8],.07,.35,1.7)}
+let ac,mg,src,ou,at=0,heard=false,muted=false;const AU={};
+const voice=(b,w)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.connect(g);g.connect(mg);s.start(w);return{s,g}};
+const kill=x=>{if(!x)return;try{x.g.gain.setTargetAtTime(0,ac.currentTime,.012);x.s.stop(ac.currentTime+.08)}catch(e){}};
+const outro=()=>{kill(ou);ou=null;const w=at+(OT-1150)/1000;if(loop&&AU.o&&w>ac.currentTime)ou=voice(AU.o,w)};
+function audioInit(){
+  try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.connect(ac.destination);
+    if(ac.state==='running'){heard=true;$('#hint').hidden=true}
+    const R=(p,len)=>{const oc=new OfflineAudioContext(2,Math.ceil(44100*len),44100);score(oc,p);return oc.startRendering()};
+    Promise.all([R('main',OT/1000+2.3),R('outro',1.6)]).then(([m,o])=>{let pk=1e-6;
+      for(let k=0;k<2;k++)m.getChannelData(k).forEach(v=>{v=Math.abs(v);if(v>pk)pk=v});
+      [m,o].forEach(b=>{for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<d.length;i++)d[i]*=.89/pk}});
+      AU.m=m;AU.o=o;if(heard)play()}).catch(()=>{})}catch(e){ac=null}
+  if(!ac){$('#sd').hidden=true;$('#hint').hidden=true}}
+addEventListener('click',e=>{if(!ac||heard)return;heard=true;ac.resume();$('#hint').hidden=true;
+  const b=e.target.closest('button');if(!b)play();else if(b.id=='sd'){play();e.stopImmediatePropagation()}},true);
+$('#sd').onclick=e=>{muted=!muted;mg.gain.setTargetAtTime(muted?0:1,ac.currentTime,.03);e.target.textContent='Âm thanh: '+(muted?'tắt':'bật');e.target.setAttribute('aria-pressed',!muted)};
+
+let c0=[38,54,79],t0=0,raf=0,loop=true;
+const css=()=>{const h=getComputedStyle(document.documentElement).getPropertyValue('--dot').trim();c0=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))};
+
+function render(t){
+  const n=Math.min(N-1,Math.round(t/1000/DT)),k3=E.o(cl(t,3800,4800)),col=cl(t,4200,4500),fade=1-cl(t,2600,3100);
+  const same=c0.every((v,i)=>v===CR[i]);
+  $('#ga').setAttribute('fill','rgb('+c0+')');$('#gb').setAttribute('fill','rgb('+CR+')');
+  same?$('#ga').removeAttribute('mask'):$('#ga').setAttribute('mask','url(#m2)');
+  $('#gb').style.display=same?'none':'';
+  for(let i=0;i<12;i++){
+    const o=(n*12+i)*6,x=D[o],y=D[o+1],th=D[o+3]*57.29578,p3=E.io(cl(t,2700+i*20,3500+i*20));
+    const r=lp(lp(rad0(i,t),A[i],p3),R[i],k3),q=Math.max(-.4,Math.min(.9,D[o+2]*(1-k3)));
+    const d=dots[i];d.setAttribute('cx',x);d.setAttribute('cy',y);d.setAttribute('rx',r*(1+q));d.setAttribute('ry',r/(1+q));
+    d.setAttribute('transform',`rotate(${th} ${x} ${y})`);
+    const f=fol[i];f.setAttribute('cx',D[o+4]);f.setAttribute('cy',D[o+5]);f.setAttribute('r',r*.5);
+  }
+  guides.forEach(e=>e.setAttribute('stroke-dashoffset',1-cl(t,800,1500)));
+  gd.setAttribute('opacity',.3*fade);
+  const mr=800*E.io(cl(t,3000,3700))*(1-(loop?E.io(cl(t,OT-800,OT-100)):0));
+  $('#fc').setAttribute('r',mr);$('#fc2').setAttribute('r',mr);
+  t>=3750?$('#gc').setAttribute('clip-path','url(#sh)'):$('#gc').removeAttribute('clip-path');
+  $('#cr').setAttribute('opacity',cl(t,4850,5150));
+  const ot=loop?1-E.io(cl(t,OT-900,OT-300)):1;
+  $('#cr').setAttribute('transform',`translate(${CX} ${CY}) scale(${ot}) translate(${-CX} ${-CY})`);
+  $('#gc').style.display=t>=5150?'none':'';
+  const u=Math.max(0,(t-4650)/1000),j=.05*Math.exp(-7*u)*Math.sin(16*u),[ly,lv]=spr((t-LIFT)/1000),sq=.0055*lv,S=1+(SC-1)*ly;
+  $('#ic').setAttribute('transform',`translate(${CX} ${CY+DY*ly}) scale(${S*(1+j)/(1+sq)} ${S*(1-j)*(1+sq)}) translate(${-CX} ${-CY})`);letters(t);
+  stars(t);
+}
+/* The picture follows the AUDIO clock (what is actually leaving the speakers), so sound and image start together and cannot drift. */
+const clock=now=>{if(src&&ac&&ac.state==='running'){const o=ac.getOutputTimestamp?ac.getOutputTimestamp():0,
+    h=o&&o.performanceTime>0?o.contextTime+(now-o.performanceTime)/1e3:ac.currentTime-(ac.outputLatency||ac.baseLatency||0);
+    return(h-at)*1e3+16}return now-t0};
+function tick(now){const t=Math.max(0,clock(now));render(loop?Math.min(t,END+HOLD):Math.min(t,END));
+  if(t<END+HOLD)raf=requestAnimationFrame(tick);else if(loop)play(1)}
+let tp=0,paused=false;
+function play(k){cancelAnimationFrame(raf);css();paused=false;$('#pa').textContent='Tạm dừng';
+  if(ac&&heard&&AU.m){const go=()=>{if(!k){kill(src);kill(ou)}at=ac.currentTime+.06;src=voice(AU.m,at);outro();raf=requestAnimationFrame(tick)};
+    ac.state==='running'?go():ac.resume().then(go,go)}
+  else{src=null;at=0;t0=performance.now();raf=requestAnimationFrame(tick)}}
+function pause(){if(paused){paused=false;t0=performance.now()-tp;const go=()=>{raf=requestAnimationFrame(tick)};ac&&src?ac.resume().then(go,go):go()}
+  else{paused=true;tp=Math.max(0,clock(performance.now())-16);cancelAnimationFrame(raf);if(ac&&src)ac.suspend()}
+  $('#pa').textContent=paused?'Tiếp tục':'Tạm dừng'}
+$('#re').onclick=()=>play();$('#pa').onclick=pause;
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pause()}});
+$('#lp').onclick=e=>{loop=!loop;if(ac&&at)outro();e.target.textContent='Tự lặp: '+(loop?'bật':'tắt');e.target.setAttribute('aria-pressed',loop)};
+audioInit();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){loop=false;$('#lp').textContent='Tự lặp: tắt';$('#lp').setAttribute('aria-pressed','false');css();render(END)}else play();
+</script>
+</body>
+</html>

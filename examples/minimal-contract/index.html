@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Minimal motion contract: a bouncing ball with sound</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#F5F3EE;display:grid;place-items:center}
+  svg{width:min(90vmin,640px);height:auto;display:block}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 400 400" role="img" aria-label="A ball drops and bounces">
+  <line x1="40" y1="340" x2="360" y2="340" stroke="#5E4636" stroke-width="4" stroke-linecap="round"/>
+  <ellipse id="ball" cx="200" cy="60" rx="30" ry="30" fill="#5E4636"/>
+</svg>
+<script>
+/* 1) Physics is a PURE FUNCTION of time: same t in, same picture out. No Date.now(), no Math.random(). */
+const G = 2400, H0 = 280, RE = .55, R = 30, FLOOR = 340;     // gravity px/s^2, drop height px, bounce energy kept, radius, floor y
+
+const impacts = (() => {                                      // [time s, speed px/s] of every real bounce
+  const out = []; let T = Math.sqrt(2 * H0 / G), v = G * T, t = T;
+  for (let n = 0; n < 6 && v > 80; n++) { out.push([t, v]); v *= RE; t += 2 * v / G; }
+  return out;
+})();
+
+function height(t) {                                          // height above the floor at time t (s)
+  const T = Math.sqrt(2 * H0 / G);
+  if (t < T) return H0 - .5 * G * t * t;
+  let v = G * T, ti = T;
+  for (let n = 0; n < 6; n++) {
+    const vu = v * RE, flight = 2 * vu / G;
+    if (t - ti < flight) { const d = t - ti; return vu * d - .5 * G * d * d; }
+    ti += flight; v = vu;
+  }
+  return 0;
+}
+
+function render(tMs) {
+  const t = tMs / 1000;
+  let squash = 0;
+  for (const [ti, v] of impacts) { const d = t - ti; if (d >= 0 && d < .15) squash += Math.min(.3, v / 3000) * Math.exp(-30 * d) * Math.cos(40 * d); }
+  const h = height(t), ball = document.getElementById('ball');
+  ball.setAttribute('cy', FLOOR - R * (1 - squash) - h);
+  ball.setAttribute('rx', R * (1 + squash));
+  ball.setAttribute('ry', R * (1 - squash));
+}
+
+/* 2) Sound is built from the SAME numbers (impacts), so picture and sound cannot drift apart. */
+async function audio(lengthMs) {
+  const sr = 44100, oc = new OfflineAudioContext(2, Math.ceil(sr * lengthMs / 1000), sr);
+  for (const [t, v] of impacts) {
+    const o = oc.createOscillator(), g = oc.createGain();
+    o.frequency.value = 220;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(Math.min(1, v / 1500) * .6, t + .003);   // louder when it hits harder
+    g.gain.setTargetAtTime(0, t + .003, .08);
+    o.connect(g); g.connect(oc.destination); o.start(t); o.stop(t + .9);
+  }
+  const b = await oc.startRendering();
+  return { sampleRate: sr, channels: [b.getChannelData(0), b.getChannelData(1)] };
+}
+
+/* 3) The contract the exporter looks for. */
+window.__motion = { duration: 3000, render, audio, staticRanges: [[2200, 3000]] };
+
+/* Live preview in a normal browser tab (skipped while exporting). */
+if (!window.__EXPORTING__) {
+  const t0 = performance.now();
+  (function loop(now) { render((now - t0) % 3000); requestAnimationFrame(loop); })(t0);
+}
+</script>
+</body>
+</html>
