@@ -1,0 +1,14 @@
+{
+  "name": "logo-motion-marketplace",
+  "description": "Logo animation skills: build the animation, design the sound, export the MP4.",
+  "owner": {
+    "name": "Haewhynot"
+  },
+  "plugins": [
+    {
+      "name": "logo-motion",
+      "source": "./",
+      "description": "logo-reveal (animated logo as HTML + SVG + Web Audio) and html-to-video (frame-accurate MP4 export with sound)."
+    }
+  ]
+}
