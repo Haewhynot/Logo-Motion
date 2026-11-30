@@ -1,0 +1,14 @@
+reference/
+references-local/
+ref_analysis/
+*.reference.mp4
+*.reference.mov
+snapshots/
+*.wav
+*.tmp.mp4
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+!docs/demo-*.mp4
