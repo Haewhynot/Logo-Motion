@@ -1,6 +1,6 @@
 <div align="center">
 
-# MAKE-A-MOTION-COPY
+# Logo-Motion
 
 **Làm animation cho logo, có âm thanh, chỉ từ một ảnh phẳng. Không cần kinh nghiệm.**
 
